@@ -1,0 +1,29 @@
+.explore{min-height:65vh;padding-block:calc(var(--header-height) + 28px) var(--shelf-gap)}
+.explore h1{font-size:clamp(36px,4.3vw,68px);margin:0 0 8px;letter-spacing:-.055em}
+.explore-source,.result-count{color:var(--dim);font-size:14px}
+.result-count{margin:20px 0 12px}
+.explore-grid{row-gap:28px}
+.explore-empty{padding-block:48px 20px;border-top:1px solid var(--line);margin-top:24px}
+.explore-empty p{color:var(--dim);margin:8px 0 20px}
+.explore-empty a{display:inline-flex;align-items:center}
+.recommendations-reference{color:var(--dim);font-size:clamp(16px,2vw,22px)}
+.recommendations-reference a{text-decoration:underline;text-underline-offset:4px}
+.recommendations-heading{align-items:center;flex-direction:row}
+.recommendations-heading a{white-space:nowrap}
+.card>.recommendation-genres{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:4px;overflow-wrap:anywhere}
+.recommendation-reason{border-top:1px solid var(--line);margin-top:8px;color:var(--dim);font-size:13px}
+.recommendation-reason summary{min-height:44px;padding-block:12px;color:#ffc1a9;cursor:pointer}
+.recommendation-reason summary:focus-visible{outline-offset:-2px;border-radius:4px}
+.recommendation-reason p+p{margin-top:4px}
+.pagination{display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:4px;margin-top:32px}
+.pagination a,.pagination span{display:grid;place-items:center;min-width:44px;min-height:44px;border-radius:8px;color:var(--dim)}
+.pagination a:hover{background:#ffffff14;color:white}
+.pagination [aria-current]{background:var(--accent);color:#1c0f09;font-weight:700}
+.pagination [aria-disabled]{opacity:.45}
+.pagination .page-gap{min-width:20px}
+@media(max-width:1080px) and (min-width:901px){.explore-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:900px) and (min-width:700px){.explore-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){
+  .explore{padding-top:calc(var(--header-height) + 20px)}
+  .explore-grid{row-gap:20px}
+}

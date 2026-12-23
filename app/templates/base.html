@@ -1,0 +1,73 @@
+<!doctype html>
+{% set current_page = page or ('explore' if explore else 'home') %}
+{% set auth_state = auth() if online else none %}
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if auth_state and auth_state.member %}<meta name="library-csrf" content="{{ auth_state.csrf }}">{% endif %}
+  <meta name="theme-color" content="#090b0f">
+  <title>MovieMatch · {{ page_title or ("Khám phá phim" if explore else "Tối nay xem gì?") }}</title>
+  <link rel="icon" href="{{ static }}/mark.svg">
+  {% if catalog.featured %}<link rel="preload" as="image" href="{{ static }}/images/banners/{{ catalog.featured[0] }}.webp">{% endif %}
+  {% if online %}
+  {# Giữ thứ tự cascade của bản xuất, chỉ bỏ CSS không dùng ở trang này. #}
+  {% for name in ('variables','base','navigation','footer','hero','movies','shelves','dialogs',
+                  'explore','filters','quick-search','movie-detail','preferences','auth','account','library') %}
+  {% if name not in ('explore','filters','movie-detail','preferences','account','library')
+        or (name == 'explore' and current_page in ('explore','credits','detail','recommendations','preferences','not-found','account'))
+        or (name == 'filters' and current_page in ('explore','account','preferences'))
+        or (name == 'movie-detail' and current_page in ('detail','preferences','credits'))
+        or (name == 'preferences' and (current_page in ('home','preferences') or section == 'preferences'))
+        or (name == 'account' and current_page == 'account')
+        or (name == 'library' and current_page in ('detail','account')) %}
+  <link rel="stylesheet" href="{{ static }}/css/{{ name }}.css">
+  {% endif %}
+  {% endfor %}
+  {% else %}<link rel="stylesheet" href="{{ static }}/style.css">{% endif %}
+</head>
+<body data-static="{{ static }}" data-page="{{ current_page }}"{% if online %} data-online{% if tmdb_available() %} data-tmdb{% endif %}{% endif %}{% if auth_state and auth_state.member %} data-member="{{ auth_state.member.scope }}"{% endif %}>
+{% include "components/icons.html" %}
+{% include "components/header.html" %}
+{% block content %}{% endblock %}
+{% include "components/footer.html" %}
+{% include "components/dialogs.html" %}
+{% if online and not auth_state.member %}{% include "components/member_invite.html" %}{% endif %}
+  <div class="toast" role="status"></div>
+  <script id="catalog" type="application/json">{{ catalog|tojson }}</script>
+  {% for script in ('app', 'member', 'library', 'hero', 'search', 'favorites', 'history', 'carousel', 'discovery', 'main') %}
+  {% if (current_page == 'home' or script not in ('hero', 'carousel', 'discovery'))
+        and (script != 'history' or current_page in ('home','detail'))
+        and (script != 'search' or not online) %}
+  <script defer src="{{ static }}/{{ script }}.js"></script>
+  {% endif %}
+  {% endfor %}
+  {% if online %}
+  <script defer src="{{ static }}/auth.js"></script>
+  <script defer src="{{ static }}/movie-artwork.js"></script>
+  <script defer src="{{ static }}/quick-search.js"></script>
+  {% if current_page == 'preferences' %}<script defer src="{{ static }}/preference-storage.js"></script>{% endif %}
+  {% if current_page == 'home' and auth_state.member %}<script defer src="{{ static }}/taste-results.js"></script><script defer src="{{ static }}/personal-home.js"></script>{% endif %}
+  {% endif %}
+  {% if current_page in ('detail', 'preferences') %}<script defer src="{{ static }}/trailer.js"></script>{% endif %}
+  {% if current_page == 'preferences' %}
+  <script defer src="{{ static }}/movie-picker.js"></script>
+  <script defer src="{{ static }}/group-voting.js"></script>
+  <script defer src="{{ static }}/preferences.js"></script>
+  {% endif %}
+  {% if explore %}
+  <script defer src="{{ static }}/explore.js"></script>
+  <script defer src="{{ static }}/movie-filters.js"></script>
+  {% endif %}
+  {% if current_page == 'detail' %}<script defer src="{{ static }}/movie-detail.js"></script>{% endif %}
+  {% if current_page == 'account' %}
+  {% if section == 'preferences' %}
+  <script defer src="{{ static }}/movie-picker.js"></script>
+  <script defer src="{{ static }}/taste-results.js"></script>
+  <script defer src="{{ static }}/member-preferences.js"></script>
+  {% endif %}
+  {% if section == 'profile' %}<script defer src="{{ static }}/account.js"></script>{% endif %}
+  <script defer src="{{ static }}/account-library.js"></script>
+  {% endif %}
+</body>
+</html>

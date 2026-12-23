@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "components/library_rating.html" import rating %}
+{% block content %}
+<main id="dau" class="movie-detail" data-movie="{{ movie.movieId }}">
+  {% include "components/movie_hero.html" %}
+  {% if auth_state and auth_state.member %}<div class="wrap movie-personal">{{ rating(movie.movieId) }}</div>{% endif %}
+  <section class="movie-copy wrap" aria-labelledby="overview-heading">
+    <h2 id="overview-heading">Nội dung phim</h2>
+    <p id="movie-overview">{{ movie.summary or "Chưa có nội dung giới thiệu cho phim này." }}</p>
+    <button type="button" class="text-action" id="overview-toggle" aria-expanded="false" aria-controls="movie-overview" hidden>Xem thêm</button>
+    <dl class="movie-credits" hidden>
+      <div id="director-credit" hidden><dt>Đạo diễn</dt><dd></dd></div>
+      <div id="production-credit" hidden><dt>Sản xuất</dt><dd></dd></div>
+    </dl>
+  </section>
+  <section class="shelf wrap" id="movie-cast" aria-labelledby="cast-heading" hidden>
+    <h2 id="cast-heading">Diễn viên</h2>
+    <ul class="cast-rail" aria-label="Diễn viên chính" tabindex="0"></ul>
+  </section>
+  {% if related %}
+  <section class="shelf wrap" id="movie-related" aria-labelledby="related-heading" data-source="{{ related_source }}">
+    <div class="section-head recommendations-heading">
+      <h2 id="related-heading">{{ related_label }}</h2>
+      {% if more_recommendations %}<a class="text-action" href="/recommendations/{{ movie.movieId }}" aria-label="Xem tất cả {{ related_label|lower }}">Xem tất cả</a>{% endif %}
+    </div>
+    <div class="grid" id="movie-related-grid"></div>
+  </section>
+  {% endif %}
+  {% include "components/movie_trailer.html" %}
+</main>
+{% endblock %}

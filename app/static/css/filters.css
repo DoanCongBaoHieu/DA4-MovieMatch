@@ -1,0 +1,61 @@
+.movie-filters{margin-top:24px}
+.explore-tools{display:flex;gap:8px;align-items:center}
+.explore-query{display:flex;align-items:center;gap:8px;min-width:0;min-height:48px;flex:1;max-width:560px;padding-inline:12px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.explore-tools>.primary{flex:none}
+.filter-tool{margin-left:auto;white-space:nowrap}
+.filter-tool[aria-expanded=true]{color:#ffc0aa;border-color:#ff723f8c}
+.filter-count{min-width:20px;padding:0 4px;border-radius:12px;background:#ff723f1c;color:#ffc0aa;font-size:12px;text-align:center}
+.filter-panel{width:100%;max-height:none;margin:16px 0 0;padding:0;position:relative;inset:auto;border-radius:12px;overflow:visible}
+.filter-head,.filter-actions{display:flex;align-items:center;gap:8px;padding:8px 24px}
+.filter-head{justify-content:space-between;border-bottom:1px solid var(--line)}
+.filter-head h2{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.filter-head h2:focus{outline:none}
+.filter-dismiss{width:44px;height:44px;flex:none;color:var(--dim);border-radius:8px}
+.filter-dismiss:hover{background:#ffffff15;color:#fafafa}
+.filter-body{padding-inline:24px}
+.filter-row{display:grid;grid-template-columns:152px minmax(0,1fr);gap:12px 24px;align-items:start;padding:8px 0}
+.filter-row+.filter-row{border-top:1px solid var(--line)}
+.filter-row h3{display:flex;align-items:center;min-height:44px;margin:0;color:#dfe2eb;font-size:14px;font-weight:600}
+.filter-choices{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.filter-choice{position:relative;display:inline-flex;min-width:0;cursor:pointer}
+.filter-choice input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.filter-choice span{display:flex;align-items:center;min-height:44px;padding:0 10px;border:1px solid transparent;border-radius:8px;font-size:14px;transition:background .18s,color .18s,border-color .18s}
+.filter-choice:hover span{background:#ffffff0d;color:#fff}
+.filter-choice input:checked+span{background:#ff723f1b;border-color:#ff723f94;color:#ffd0bc}
+.filter-choice:has(input){outline:0}
+.filter-choice input:focus-visible+span{outline:2px solid #ffba96;outline-offset:1px}
+.filter-range{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.filter-range label{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:13px}
+.filter-range select{height:44px}
+.filter-actions{justify-content:flex-end;border-top:1px solid var(--line)}
+.filter-actions .text-action{margin-right:auto}
+.filter-actions .primary{flex:none}
+.filter-chips{display:flex;flex-wrap:wrap;gap:4px 8px;margin:12px 0;padding:0;list-style:none}
+.filter-chips a{display:inline-flex;min-height:44px;align-items:center;gap:8px;border:1px solid var(--line);padding:0 12px;border-radius:24px;color:#f2dfd8;font-size:13px;overflow-wrap:anywhere}
+.filter-chips li{min-width:0;max-width:100%}
+.filter-chips a:hover{border-color:var(--accent)}
+.filter-chips .clear-filters{border-color:transparent;color:var(--dim)}
+@media(max-width:768px){
+  .filter-row{grid-template-columns:116px minmax(0,1fr);column-gap:12px}
+  .filter-body,.filter-head,.filter-actions{padding-inline:16px}
+}
+@media(max-width:640px){
+  .explore-tools{flex-wrap:wrap}
+  .explore-tools>.primary{padding-inline:12px}
+  .filter-tool{min-height:44px;margin-left:0}
+  .filter-panel{position:fixed;inset:auto 0 0;width:100%;max-height:88dvh;margin:0;border-radius:16px 16px 0 0;overflow:hidden}
+  .filter-panel[open] form{display:flex;flex-direction:column;max-height:88dvh}
+  .filter-head,.filter-actions{flex:none}
+  .filter-body{min-height:0;overflow:auto;overscroll-behavior:contain}
+  .filter-row{grid-template-columns:minmax(0,1fr);gap:4px;padding:8px 0 12px}
+  .filter-row h3{min-height:32px}
+  .filter-choice span{padding-inline:8px;font-size:13px}
+  .filter-actions{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .filter-actions .more{padding-inline:10px}
+  .filter-range label{max-width:100%}
+  .filter-range select{min-width:0;max-width:100%}
+}
+@media(max-width:400px){
+  .explore-query{flex-basis:calc(100% - 104px)}
+  .filter-tool{padding-inline:10px}
+}

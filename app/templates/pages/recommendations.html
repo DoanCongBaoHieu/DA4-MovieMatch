@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="explore wrap recommendations" id="dau" data-source="{{ result.source }}">
+  <p><a class="text-action" href="/movies/{{ movie.movieId }}">‹ Chi tiết phim</a></p>
+  <h1>{{ label }}</h1>
+  <p class="recommendations-reference">
+    <a href="/movies/{{ movie.movieId }}">{{ movie.title }}{% if movie.year %} ({{ movie.year }}){% endif %}</a>
+  </p>
+  {% if result.source == 'unavailable' %}
+    <div class="explore-empty">
+      <p>Chưa tải được dữ liệu gợi ý. Bạn có thể thử lại hoặc tìm phim trong danh mục.</p>
+      <div class="detail-actions">
+        <a class="primary" href="/recommendations/{{ movie.movieId }}">Thử lại</a>
+        <a class="text-action" href="/explore">Khám phá phim</a>
+      </div>
+    </div>
+  {% elif not result['items'] %}
+    <div class="explore-empty">
+      <p>Chưa tìm thấy phim cùng thể loại.</p>
+      <a class="primary" href="/explore">Khám phá phim</a>
+    </div>
+  {% else %}
+    <p class="result-count">
+      {{ result['items']|length }} phim · {% if result.source == 'collaborative' %}Dựa trên cách người xem chấm phim trên MovieLens{% else %}Chưa có gợi ý từ mô hình cho phim này. Danh sách dựa trên thể loại MovieLens{% endif %}.
+    </p>
+    <div class="grid explore-grid" id="recommendations-grid"></div>
+    <noscript><ul>{% for item in result['items'] %}<li><a href="/movies/{{ item.movieId }}">{{ item.title }}</a></li>{% endfor %}</ul></noscript>
+  {% endif %}
+</main>
+{% endblock %}

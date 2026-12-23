@@ -1,0 +1,21 @@
+{% from "components/macros.html" import icon %}
+<section class="picks wrap" id="chon-phim">
+  <div class="section-head">
+    <h2>Tối nay bạn xem cùng ai?</h2>
+    <div class="contexts" role="group" aria-label="Bạn xem cùng ai">
+      {% for key, label in [('solo','Một mình'), ('date','Người yêu'), ('friends','Bạn bè'), ('family','Gia đình')] %}
+      <button data-context="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ icon(key) }}{{ label }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  <div id="picks" class="grid"></div>
+  <div class="section-actions">
+    <button class="more" id="pick-for-me" data-pick-for-me>{{ icon('shuffle') }} Chọn giúp mình</button>
+    {% if online %}
+    <a class="text-action" href="/explore">Khám phá cả {{ "{:,}".format(total_movies).replace(",", ".") }} phim {{ icon('arrow') }}</a>
+    {% else %}
+    <button class="text-action" data-open="all">Khám phá {{ catalog.movies|length }} phim minh họa {{ icon('arrow') }}</button>
+    {% endif %}
+  </div>
+  <p id="pick-status" class="pick-status" role="status"></p>
+</section>

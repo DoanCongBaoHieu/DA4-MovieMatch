@@ -1,0 +1,16 @@
+@font-face{font-family:Be;src:url(../fonts/BeVietnamPro-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Be;src:url(../fonts/BeVietnamPro-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Be;src:url(../fonts/BeVietnamPro-SemiBold.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Be;src:url(../fonts/BeVietnamPro-Bold.ttf);font-weight:700;font-display:swap}
+:root {
+  color-scheme:dark;
+  --base:#090b0f;
+  --surface:#11141a;
+  --accent:#ff723f;
+  --dim:#b5bbc6;
+  --line:#ffffff26;
+  --edge:max(4.6vw, (100vw - 1600px)/2);
+  --header-height:76px;
+  --shelf-gap:64px;
+}
+@media(max-width:640px){:root{--edge:5vw;--header-height:64px;--shelf-gap:44px}}

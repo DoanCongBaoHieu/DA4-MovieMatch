@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="explore wrap credits-page" id="dau">
+  <h1>Nguồn dữ liệu</h1>
+  <section>
+    <h2>MovieLens / GroupLens</h2>
+    <p>Danh mục, điểm trung bình trên thang 5 và số lượt đánh giá lấy từ <a href="https://grouplens.org/datasets/movielens/latest/">MovieLens Latest Small</a> của GroupLens.</p>
+  </section>
+  <section>
+    <h2>The Movie Database</h2>
+    <a class="tmdb-credit" href="https://www.themoviedb.org" aria-label="The Movie Database"><img src="{{ static }}/tmdb-logo.svg" width="104" alt="TMDB"></a>
+    <p>Poster, ảnh nền, nội dung phim, diễn viên và thông tin trailer được bổ sung từ TMDB khi có dữ liệu. Điểm MovieLens không được thay bằng điểm TMDB.</p>
+    <p lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  </section>
+  <section>
+    <h2>Ảnh minh họa</h2>
+    <p>MovieMatch dùng ảnh cục bộ của đúng phim hoặc thẻ tên phim khi không có ảnh từ TMDB.</p>
+  </section>
+</main>
+{% endblock %}

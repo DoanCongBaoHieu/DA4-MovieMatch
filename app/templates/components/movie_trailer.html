@@ -1,0 +1,6 @@
+{% from "components/macros.html" import icon %}
+<dialog id="trailer-dialog" aria-labelledby="trailer-title">
+  <div class="dialog-head"><h2 id="trailer-title">Trailer</h2><button data-close aria-label="Đóng trailer">{{ icon('close') }}</button></div>
+  <div class="trailer-player"></div>
+  <a class="text-action" id="trailer-link" target="_blank" rel="noopener noreferrer">Mở trên YouTube {{ icon('arrow') }}</a>
+</dialog>

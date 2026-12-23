@@ -1,0 +1,89 @@
+{% from "components/macros.html" import icon %}
+{% macro choice(name, value, label, active, multiple=false) %}
+  <label class="filter-choice">
+    <input type="{{ 'checkbox' if multiple else 'radio' }}" name="{{ name }}" value="{{ value }}"{% if active %} checked{% endif %}>
+    <span>{{ label }}</span>
+  </label>
+{% endmacro %}
+
+<div class="movie-filters">
+  <form class="explore-tools" id="movie-search-form" action="/explore" method="get">
+    <label class="explore-query">{{ icon('search') }}<input id="explore-query" type="search" name="q" value="{{ filters.q }}" maxlength="160" aria-label="Tìm tên phim hoặc năm" placeholder="Tìm tên phim hoặc năm"></label>
+    {% for genre in filters.genre %}<input type="hidden" name="genre" value="{{ genre }}">{% endfor %}
+    {% for key in ('year_from', 'year_to', 'min_rating', 'min_votes') %}
+      {% if filters[key] is not none %}<input type="hidden" name="{{ key }}" value="{{ filters[key] }}">{% endif %}
+    {% endfor %}
+    {% if filters.sort != default_sort %}<input type="hidden" name="sort" value="{{ filters.sort }}">{% endif %}
+    <button class="primary" type="submit">Tìm phim</button>
+    <button class="more filter-tool" type="button" data-filter-toggle aria-controls="advanced-filters" aria-expanded="{{ 'true' if filters_open else 'false' }}">
+      {{ icon('filter') }} Bộ lọc{% if active_filter_count %}<span class="filter-count">{{ active_filter_count }}</span>{% endif %}
+    </button>
+  </form>
+
+  <dialog class="filter-panel" id="advanced-filters" aria-labelledby="filter-heading"{% if filters_open %} open{% endif %}>
+    <form id="advanced-filter-form" action="/explore" method="get">
+      <input type="hidden" name="q" value="{{ filters.q }}">
+      <div class="filter-head">
+        <h2 id="filter-heading" tabindex="-1">Bộ lọc nâng cao</h2>
+        <button class="filter-dismiss" type="button" data-filter-close aria-label="Đóng bảng lọc">{{ icon('close') }}</button>
+      </div>
+      <div class="filter-body">
+        <div class="filter-row" role="group" aria-labelledby="filter-genre">
+          <h3 id="filter-genre">Thể loại</h3>
+          <div class="filter-choices">
+            {{ choice('all_genres', '', 'Tất cả', not filters.genre, true) }}
+            {% for key, label in options.genres %}{{ choice('genre', key, label, key in filters.genre, true) }}{% endfor %}
+          </div>
+        </div>
+        <div class="filter-row" role="group" aria-labelledby="filter-year">
+          <h3 id="filter-year">Năm phát hành</h3>
+          <div>
+            <div class="filter-choices">
+              {{ choice('year', '', 'Tất cả', year_mode == '') }}
+              {% for year in recent_years %}{{ choice('year', year, year, year_mode == year) }}{% endfor %}
+              {{ choice('year', 'range', 'Khoảng năm', year_mode == 'range') }}
+            </div>
+            <div class="filter-range" id="filter-year-range"{% if year_mode != 'range' %} hidden{% endif %}>
+              {% for key, caption in (('year_from', 'Từ năm'), ('year_to', 'Đến năm')) %}
+              <label>{{ caption }}
+                <select name="{{ key }}"{% if year_mode != 'range' %} disabled{% endif %}>
+                  <option value="">Không giới hạn</option>
+                  {% for year in options.years %}<option value="{{ year }}"{% if year == filters[key] %} selected{% endif %}>{{ year }}</option>{% endfor %}
+                </select>
+              </label>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        <div class="filter-row" role="group" aria-labelledby="filter-rating">
+          <h3 id="filter-rating">Điểm MovieLens</h3>
+          <div class="filter-choices">
+            {{ choice('min_rating', '', 'Tất cả', filters.min_rating is none) }}
+            {% for rating in ratings %}{{ choice('min_rating', rating, 'Từ ' ~ (rating|string).replace('.', ',') ~ '/5', rating == filters.min_rating) }}{% endfor %}
+          </div>
+        </div>
+        <div class="filter-row" role="group" aria-labelledby="filter-votes">
+          <h3 id="filter-votes">Lượt đánh giá</h3>
+          <div class="filter-choices">
+            {{ choice('min_votes', '', 'Tất cả', filters.min_votes is none) }}
+            {% for count in votes %}{{ choice('min_votes', count, 'Từ ' ~ count ~ ' lượt', count == filters.min_votes) }}{% endfor %}
+          </div>
+        </div>
+        <div class="filter-row" role="group" aria-labelledby="filter-sort">
+          <h3 id="filter-sort">Sắp xếp</h3>
+          <div class="filter-choices">
+            <span id="filter-relevance"{% if not filters.q %} hidden{% endif %}>
+              {{ choice('sort', 'relevance', sorts.relevance, filters.sort == 'relevance') }}
+            </span>
+            {% for key, label in sorts.items() if key != 'relevance' %}{{ choice('sort', key, label, filters.sort == key) }}{% endfor %}
+          </div>
+        </div>
+      </div>
+      <div class="filter-actions">
+        <button class="text-action" type="button" data-filter-reset>Đặt lại</button>
+        <button class="more" type="button" data-filter-close>Đóng</button>
+        <button class="primary" type="submit">Lọc kết quả</button>
+      </div>
+    </form>
+  </dialog>
+</div>

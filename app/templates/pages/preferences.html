@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import icon %}
+{% block content %}
+<main class="explore wrap preferences" id="dau">
+  <section class="preference-intro" aria-labelledby="preference-heading">
+    <h1 id="preference-heading">Hôm nay bạn muốn xem gì?</h1>
+    <p>Chọn vài bộ phim bạn thích để tìm bộ phim tiếp theo.</p>
+    <div class="preference-modes" role="group" aria-label="Chế độ xem">
+      <button type="button" class="more" data-mode="personal" aria-pressed="true">{{ icon('solo') }} Xem một mình</button>
+      <button type="button" class="more" data-mode="group" aria-pressed="false">{{ icon('friends') }} Xem cùng nhau</button>
+    </div>
+  </section>
+  <noscript><p>Hãy bật JavaScript để chọn phim theo gu.</p></noscript>
+  <div id="group-setup" class="preference-workspace" hidden>
+    <p class="preference-note">Bước 1 / 3 · Lập nhóm</p>
+    <h2>Ai sẽ xem cùng bạn?</h2>
+    <div id="group-roster"></div>
+    <div class="preference-actions">
+      <button class="more" id="group-add" type="button">Thêm người xem</button>
+      <button class="primary" id="group-begin" type="button">Chọn phim yêu thích</button>
+      <button class="text-action" id="group-reset" type="button">Bắt đầu lại</button>
+    </div>
+  </div>
+  <div id="preference-edit" class="preference-workspace" hidden>
+    <p id="member-progress" class="preference-note" hidden></p>
+    <nav id="member-steps" aria-label="Lựa chọn của từng người" hidden></nav>
+    <h2 id="picker-heading" tabindex="-1">Phim bạn thích</h2>
+    {% include "components/movie_picker.html" %}
+  </div>
+  <p id="preference-status" class="preference-status" role="status"></p>
+  <section id="preference-results" class="preference-workspace" tabindex="-1" aria-labelledby="preference-results-heading" hidden>
+    <div class="section-head">
+      <div><p id="result-progress" class="preference-note" hidden>Bước 3 / 3 · Kết quả chung</p><h2 id="preference-results-heading"></h2></div>
+      <button class="text-action" id="edit-preferences" type="button">Chỉnh sửa lựa chọn</button>
+    </div>
+    <p id="result-message" class="preference-note"></p>
+    <div id="preference-grid" class="grid"></div>
+    <button class="more" id="more-preferences" type="button" hidden>Xem thêm phim</button>
+    {% include "components/group_voting.html" %}
+  </section>
+  <dialog id="preference-trailer" aria-labelledby="preference-trailer-title">
+    <div class="dialog-head"><h2 id="preference-trailer-title">Trailer</h2><button type="button" data-close aria-label="Đóng trailer">{{ icon('close') }}</button></div>
+    <div class="trailer-player"></div>
+    <a class="text-action" target="_blank" rel="noopener noreferrer">Mở trên YouTube {{ icon('arrow') }}</a>
+  </dialog>
+</main>
+{% endblock %}

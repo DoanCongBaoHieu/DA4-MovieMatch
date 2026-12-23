@@ -1,0 +1,14 @@
+{% from "components/macros.html" import icon %}
+<section class="shelf wrap" id="top-films" aria-labelledby="top-heading">
+  <div class="section-head rank-head">
+    <div>
+      <h2 id="top-heading">Top 10 phim được đánh giá nhiều nhất</h2>
+      <p class="section-note">Theo lượt đánh giá MovieLens trong {{ catalog.movies|length }} phim của danh mục.</p>
+    </div>
+    <div class="rail-controls">
+      <button data-rail="-1" aria-controls="top-rail" aria-label="Xem phim trước">{{ icon('chevron') }}</button>
+      <button data-rail="1" aria-controls="top-rail" aria-label="Xem phim tiếp theo">{{ icon('chevron') }}</button>
+    </div>
+  </div>
+  <div id="top-rail" class="film-rail" tabindex="0" aria-label="Bảng xếp hạng phim"></div>
+</section>

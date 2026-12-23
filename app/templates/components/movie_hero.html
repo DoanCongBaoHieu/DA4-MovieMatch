@@ -1,0 +1,39 @@
+{% from "components/macros.html" import icon %}
+<section class="movie-hero wrap" aria-labelledby="movie-title">
+  <div class="movie-backdrop" aria-hidden="true">{% if backdrop %}<img src="{{ backdrop }}" alt="">{% endif %}</div>
+  <a class="movie-back text-action" href="/explore">‹ Quay lại Khám phá</a>
+  <div class="movie-hero-inner">
+    <div class="poster movie-poster{{ ' wide' if movie.wide }}" data-tone="{{ movie.movieId % 4 }}">
+      {% if movie.poster %}<img src="{{ movie.poster }}" alt="" fetchpriority="high">{% endif %}
+      <span class="poster-fallback" aria-hidden="true"><span>{{ movie.title }}</span>{% if movie.year %}<small>{{ movie.year }}</small>{% endif %}</span>
+    </div>
+    <div class="movie-heading">
+      <h1 id="movie-title">{{ movie.title }}</h1>
+      <p class="movie-original" id="movie-original" hidden></p>
+      <p class="movie-facts">
+        {% if movie.year %}<span id="movie-year">{{ movie.year }}</span>{% else %}<span id="movie-year" hidden></span>{% endif %}
+        <span id="movie-runtime" hidden></span><span id="movie-countries" hidden></span>
+      </p>
+      <p class="movie-rating">
+        {% if movie.average_rating is not none %}
+        <strong class="score">{{ icon('star') }} {{ "%.2f"|format(movie.average_rating)|replace('.', ',') }}/5</strong>
+        <span>{{ "{:,}".format(movie.rating_count).replace(",", ".") }} lượt đánh giá trên MovieLens</span>
+        {% else %}<span>Chưa có đánh giá trên MovieLens</span>{% endif %}
+      </p>
+      {% if movie.genres %}
+      <ul class="movie-genres" aria-label="Thể loại">
+        {% for genre in movie.genres %}<li><a href="/explore?genre={{ movie.genre_keys[loop.index0] }}">{{ genre }}</a></li>{% endfor %}
+      </ul>
+      {% endif %}
+      <div class="detail-actions">
+        <button class="primary" id="trailer-open" type="button" hidden>Xem trailer {{ icon('arrow') }}</button>
+        <button class="save" data-save="{{ movie.movieId }}" type="button">{{ icon('bookmark') }}<span>Lưu phim</span></button>
+        {% if auth_state and auth_state.member %}<button class="save" data-favorite="{{ movie.movieId }}" type="button">{{ icon('heart') }}<span>Yêu thích</span></button>{% endif %}
+        {% if related %}<a class="more" href="#movie-related">{{ related_label }}</a>{% endif %}
+        {% if related_source == 'unavailable' %}<a class="more" href="/recommendations/{{ movie.movieId }}">Xem gợi ý</a>{% endif %}
+        <button class="text-action" id="movie-share" type="button">Chia sẻ</button>
+      </div>
+      <input id="movie-share-url" class="movie-share-url" aria-label="Đường dẫn phim" readonly hidden>
+    </div>
+  </div>
+</section>

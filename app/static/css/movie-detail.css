@@ -1,0 +1,69 @@
+.movie-hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding-block:calc(var(--header-height) + 20px) 48px;background:#10151d;
+}
+.movie-backdrop,.movie-backdrop img,.movie-hero::before{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+}
+.movie-backdrop{z-index:-2}
+.movie-backdrop img{object-fit:cover;object-position:70% 36%}
+.movie-hero::before{
+  content:"";z-index:-1;
+  background:linear-gradient(0deg,var(--base),#090b0f36 67%,#090b0f60),
+    linear-gradient(90deg,#090b0fef,#090b0fc9 50%,#090b0f54);
+}
+.movie-back{margin-bottom:12px;color:#f1f2f5;text-shadow:0 1px 6px #000}
+.movie-hero-inner{display:grid;grid-template-columns:minmax(160px,248px) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px)}
+.movie-poster{box-shadow:0 12px 36px #0006}
+.movie-heading{max-width:780px}
+.movie-heading h1{font-size:clamp(36px,5.2vw,82px);letter-spacing:-.05em;line-height:1.1;margin:0;overflow-wrap:anywhere}
+.movie-original{color:var(--dim);font-size:clamp(16px,2vw,22px);margin:8px 0 0}
+.movie-facts,.movie-rating{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;color:#e1e3e9;margin-top:12px}
+.movie-facts:empty{display:none}
+.movie-facts span:not([hidden])~span:not([hidden])::before{content:"·";margin-right:12px;color:var(--dim)}
+.movie-rating .score{font-size:17px}
+.movie-genres{display:flex;flex-wrap:wrap;gap:4px 8px;margin:12px 0 0;padding:0;list-style:none}
+.movie-genres a{display:inline-flex;min-height:44px;align-items:center;padding:0 12px;font-size:13px;border:1px solid var(--line);border-radius:24px;background:#090b0f70}
+.movie-genres a:hover{border-color:var(--accent);color:#ffc1a9}
+.detail-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px}
+.detail-actions a,.detail-actions button{display:inline-flex;align-items:center;justify-content:center}
+.detail-actions .primary{flex:none}
+.detail-actions:has(#trailer-open[hidden]) .save:not([aria-pressed=true]){background:var(--accent);border-color:var(--accent);color:#1c0f09}
+.detail-actions:has(#trailer-open[hidden]) .save:not([aria-pressed=true]):hover{background:#ff9068}
+.movie-share-url{display:block;margin-top:12px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:8px;max-width:380px}
+.movie-copy{padding-top:16px}
+.movie-copy p{max-width:70ch;margin:12px 0;color:#d9dce3;font-size:16px;line-height:1.75;white-space:pre-line}
+.movie-copy .is-clamped{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.movie-credits{display:flex;flex-wrap:wrap;gap:8px 32px;margin:12px 0 0;max-width:800px}
+.movie-credits dt{font-size:13px;color:var(--dim)}
+.movie-credits dd{margin:4px 0 0}
+.cast-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(112px,1fr);gap:12px;overflow:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;margin:12px 0 0;padding:4px 4px 12px;list-style:none}
+.cast-rail li{min-width:0;scroll-snap-align:start}
+.cast-photo{position:relative;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#181e28;display:grid;place-items:center;color:#a3afc4}
+.cast-photo .icon{width:32px;height:32px}
+.cast-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cast-rail strong,.cast-rail span{display:block;margin-top:4px;overflow-wrap:anywhere}
+.cast-rail span{color:var(--dim);font-size:13px}
+#movie-related-grid{margin-top:16px}
+#trailer-dialog{width:min(90vw,860px)}
+.trailer-player{aspect-ratio:16/9;background:#050609}
+.trailer-player iframe{display:block;width:100%;height:100%;border:0}
+.credits-page section{max-width:70ch;margin-block:24px}
+.credits-page section p{color:#d9dce3;margin-top:8px}
+.credits-page section a{text-decoration:underline;text-underline-offset:4px}
+.tmdb-credit{display:inline-flex;align-items:center;min-height:44px;margin-top:8px}
+@media(max-width:768px){
+  .movie-hero-inner{grid-template-columns:156px minmax(0,1fr)}
+  .cast-rail{grid-auto-columns:128px}
+}
+@media(max-width:540px){
+  .movie-hero{padding-block:calc(var(--header-height) + 8px) 28px}
+  .movie-hero-inner{display:block}
+  .movie-poster{width:116px;margin-bottom:16px}
+  .movie-backdrop img{object-position:67% 25%}
+  .movie-hero::before{background:linear-gradient(0deg,var(--base) 6%,#090b0fe8 43%,#090b0f36 100%)}
+  .movie-heading h1{font-size:clamp(34px,9.5vw,48px)}
+  .movie-rating{gap:4px 12px}
+  .cast-rail{grid-auto-columns:124px}
+  .cast-rail strong{font-size:14px}
+}

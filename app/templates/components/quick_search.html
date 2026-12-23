@@ -1,0 +1,14 @@
+{% from "components/macros.html" import icon %}
+<form id="quick-search" class="quick-search" action="/explore" hidden>
+  <div class="quick-input">
+    {{ icon('search') }}
+    <input id="quick-query" name="q" type="search" maxlength="160" autocomplete="off"
+           role="combobox" aria-label="Tìm tên phim hoặc năm" aria-autocomplete="list"
+           aria-expanded="false" aria-controls="quick-results" placeholder="Tên phim hoặc năm">
+    <button type="button" data-quick-close aria-label="Đóng tìm kiếm">{{ icon('close') }}</button>
+  </div>
+  <div class="quick-skeleton" hidden aria-hidden="true"><i></i><i></i></div>
+  <p id="quick-status" role="status"></p>
+  <div id="quick-results" role="listbox" aria-label="Gợi ý phim"></div>
+  <button class="quick-all" type="submit">Xem toàn bộ kết quả {{ icon('arrow') }}</button>
+</form>

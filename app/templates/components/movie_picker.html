@@ -1,0 +1,18 @@
+{% from "components/macros.html" import icon %}
+<div class="preference-selection">
+  <p id="selected-count" role="status"></p>
+  <button class="text-action" id="clear-selection" type="button">Xóa lựa chọn</button>
+</div>
+<div id="selected-movies" class="selected-movies"></div>
+<div class="preference-actions">
+  <button class="more" id="preference-back" type="button" hidden>Quay lại</button>
+  <button class="primary" id="preference-next" type="button" disabled>Tìm phim hợp gu</button>
+</div>
+<label class="explore-query preference-query">{{ icon('search') }}<input id="preference-query" type="search" maxlength="160" placeholder="Tìm theo tên phim hoặc năm" aria-label="Tìm theo tên phim hoặc năm"></label>
+<div class="preference-actions picker-tabs" role="group" aria-label="Nguồn chọn phim">
+  <button class="text-action" type="button" data-picker-tab="popular" aria-pressed="true">Phim phổ biến</button>
+  <button class="text-action" type="button" data-picker-tab="saved" aria-pressed="false">Phim đã lưu</button>
+</div>
+<p id="picker-status" class="preference-note" role="status"></p>
+<div id="picker-movies" class="grid"></div>
+<button class="more" id="picker-more" type="button" hidden>Tải thêm phim</button>

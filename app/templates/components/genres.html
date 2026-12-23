@@ -1,0 +1,12 @@
+{% from "components/macros.html" import icon %}
+<section class="shelf wrap" id="the-loai" aria-labelledby="genre-heading">
+  <h2 id="genre-heading">Khám phá theo thể loại</h2>
+  <div class="genre-grid">
+    {% for key, genre, theme, id in [('Action','Hành động','action',58559), ('Romance','Tình cảm','romance',164909), ('Sci-Fi','Khoa học viễn tưởng','scifi',109487), ('Animation','Hoạt hình','animation',5618), ('Comedy','Hài','comedy',4306), ('Adventure','Phiêu lưu','adventure',68954)] %}
+    {% if online %}<a class="genre-tile {{ theme }}" href="/explore?genre={{ key }}">{% else %}<button class="genre-tile {{ theme }}" data-genre="{{ genre }}">{% endif %}
+      <img loading="lazy" src="{{ static }}/images/films/{{ id }}.webp" alt="">
+      <span>{{ genre }}</span>{{ icon('chevron') }}
+    {% if online %}</a>{% else %}</button>{% endif %}
+    {% endfor %}
+  </div>
+</section>

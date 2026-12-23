@@ -1,0 +1,9 @@
+{% from "components/macros.html" import icon %}
+<dialog id="member-invite" aria-labelledby="invite-title" class="member-invite">
+  <div class="dialog-head"><h2 id="invite-title">Lưu phim cho lần sau</h2><button type="button" data-close aria-label="Đóng">{{ icon('close') }}</button></div>
+  <p>Đăng nhập để lưu phim và tìm lại những lựa chọn của bạn trên các thiết bị.</p>
+  <div class="invite-actions">
+    <a class="primary" href="{{ login_url(auth_state.next_url) }}" data-invite-login>Đăng nhập</a>
+    <button class="more" type="button" data-close>Để sau</button>
+  </div>
+</dialog>

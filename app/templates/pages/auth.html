@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import icon %}
+{% macro input_field(field, label, kind, autocomplete, value='', maxlength=128, minlength=none) %}
+  <div class="auth-field">
+    <label for="auth-{{ field }}">{{ label }}</label>
+    <div class="auth-input">
+      <input id="auth-{{ field }}" type="{{ kind }}" name="{{ field }}" autocomplete="{{ autocomplete }}"
+             {% if value %}value="{{ value }}"{% endif %} required maxlength="{{ maxlength }}"
+             {% if minlength %}minlength="{{ minlength }}"{% endif %}
+             {% if errors.get(field) %}aria-invalid="true" aria-describedby="error-{{ field }}"{% endif %}>
+      {% if kind == 'password' %}
+      <button class="auth-visibility" type="button" aria-controls="auth-{{ field }}" aria-pressed="false"
+              aria-label="Hiện {{ label|lower }}" data-password-toggle data-field-label="{{ label|lower }}">
+        {{ icon('eye') }}<span>Hiện</span>
+      </button>
+      {% endif %}
+    </div>
+    {% if errors.get(field) %}<p class="auth-error" id="error-{{ field }}">{{ errors[field] }}</p>{% endif %}
+  </div>
+{% endmacro %}
+{% block content %}
+<main class="auth-page wrap" id="dau">
+  <section class="auth-card" aria-labelledby="auth-heading">
+    <h1 id="auth-heading">{{ 'Đăng ký' if mode == 'register' else 'Đăng nhập' }}</h1>
+    <p class="auth-intro">{{ 'Tạo tài khoản để giữ lại những bộ phim và gu xem của bạn.' if mode == 'register' else 'Lưu phim và tìm lại những lựa chọn của bạn.' }}</p>
+    {% if errors.form %}<p class="auth-error auth-form-error" role="alert">{{ errors.form }}</p>{% endif %}
+    {% if password_changed %}<p class="auth-intro" role="status">Đã đổi mật khẩu. Hãy đăng nhập lại bằng mật khẩu mới.</p>{% endif %}
+    <form action="/{{ mode }}" method="post" id="auth-form">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="next" value="{{ next_url }}">
+      {% if mode == 'register' %}
+        {{ input_field('display_name', 'Tên hiển thị', 'text', 'nickname', values.get('display_name', ''), 60) }}
+      {% endif %}
+      {{ input_field('email', 'Email', 'email', 'username', values.get('email', ''), 254) }}
+      {{ input_field('password', 'Mật khẩu', 'password', 'new-password' if mode == 'register' else 'current-password', minlength=15 if mode == 'register' else none) }}
+      {% if mode == 'register' %}
+        <p class="auth-hint">Dùng cụm mật khẩu từ 15 ký tự, có thể có khoảng trắng.</p>
+        {{ input_field('confirm', 'Xác nhận mật khẩu', 'password', 'new-password', minlength=15) }}
+      {% else %}
+        <label class="auth-remember"><input type="checkbox" name="remember"{% if values.get('remember') %} checked{% endif %}> Ghi nhớ đăng nhập trong 30 ngày</label>
+      {% endif %}
+      <button class="primary auth-submit" type="submit">{{ 'Tạo tài khoản' if mode == 'register' else 'Đăng nhập' }}</button>
+      <p class="auth-status" role="status"></p>
+    </form>
+    <p class="auth-alternate">
+      {% if mode == 'register' %}Đã có tài khoản? <a href="/login?next={{ next_url|urlencode }}">Đăng nhập</a>
+      {% else %}Chưa có tài khoản? <a href="/register?next={{ next_url|urlencode }}">Đăng ký</a>{% endif %}
+    </p>
+    <a class="text-action auth-explore" href="/explore">‹ Quay lại khám phá phim</a>
+  </section>
+</main>
+{% endblock %}

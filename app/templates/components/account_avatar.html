@@ -1,0 +1,6 @@
+{% macro avatar(member) %}
+<span class="member-avatar" aria-hidden="true">
+  <span class="avatar-initial">{{ member.display_name[0]|upper }}</span>
+  {% if member.avatar_version %}<img src="/account/avatar?version={{ member.avatar_version }}" alt="">{% endif %}
+</span>
+{% endmacro %}

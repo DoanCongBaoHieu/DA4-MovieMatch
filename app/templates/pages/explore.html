@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="explore wrap" id="dau">
+  <h1>Khám phá phim</h1>
+  {% if failed %}
+  <div class="explore-empty">
+    <h2>Chưa tải được danh mục phim</h2>
+    <p>Hãy thử tải lại trang.</p>
+    <a class="primary" href="/explore">Tải lại</a>
+  </div>
+  {% else %}
+  <p class="explore-source">Danh mục MovieLens · Điểm theo thang 5</p>
+  {% include "components/movie_filters.html" %}
+  {% if chips %}
+    <ul class="filter-chips" aria-label="Bộ lọc đang áp dụng">
+      {% for label, url in chips %}<li><a href="{{ url }}" aria-label="Bỏ {{ label }}">{{ label }} <span aria-hidden="true">×</span></a></li>{% endfor %}
+      {% if active_filter_count %}<li><a class="clear-filters" href="{{ clear_url }}">Xóa bộ lọc</a></li>{% endif %}
+    </ul>
+  {% endif %}
+  {% if result.total %}
+    {% set start = (result.page - 1) * result.page_size + 1 %}
+    {% set end = [result.page * result.page_size, result.total] | min %}
+    <p class="result-count">Hiển thị {{ start }}–{{ end }} trong {{ "{:,}".format(result.total).replace(",", ".") }} phim</p>
+    <div class="grid explore-grid" id="explore-results"></div>
+    <noscript><ul>{% for movie in result["items"] %}<li>{{ movie.title }}{% if movie.year %} ({{ movie.year }}){% endif %}{% endfor %}</li></ul></noscript>
+    {% include "components/pagination.html" %}
+  {% else %}
+    <div class="explore-empty">
+      <h2>Chưa tìm thấy phim phù hợp</h2>
+      <p>Thử từ khóa khác hoặc bỏ bớt bộ lọc.</p>
+      {% if active_filter_count %}<a class="primary" href="{{ clear_url }}">Xóa bộ lọc</a>{% else %}<a class="primary" href="/explore">Xem tất cả phim</a>{% endif %}
+    </div>
+  {% endif %}
+  {% endif %}
+</main>
+{% endblock %}

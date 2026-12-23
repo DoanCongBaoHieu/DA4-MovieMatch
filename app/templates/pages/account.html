@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% from "components/macros.html" import icon %}
+{% from "components/account_avatar.html" import avatar %}
+{% block content %}
+<main class="account-page wrap" id="dau">
+  <aside class="account-sidebar">
+    <h1>Quản lý tài khoản</h1>
+    <nav aria-label="Quản lý tài khoản">
+      <a href="/account"{% if section == 'profile' %} aria-current="page"{% endif %}>{{ icon('solo') }} Tài khoản</a>
+      {% for key, (label, symbol) in library_sections.items() %}
+      <a href="/account?view={{ key }}"{% if section == key %} aria-current="page"{% endif %}>{{ icon(symbol) }} {{ label }}</a>
+      {% endfor %}
+      <a href="/account?view=preferences"{% if section == 'preferences' %} aria-current="page"{% endif %}>{{ icon('shuffle') }} Gu phim của tôi</a>
+      <a href="/account?view=security"{% if section == 'security' %} aria-current="page"{% endif %}>{{ icon('shield') }} Bảo mật</a>
+      <form method="post" action="/logout">
+        <input type="hidden" name="csrf" value="{{ auth_state.csrf }}">
+        <button type="submit">{{ icon('logout') }} Đăng xuất</button>
+      </form>
+    </nav>
+  </aside>
+  <div class="account-content">
+    {% if section == 'profile' %}
+    <div class="account-heading"><h2>Tài khoản</h2><p>Quản lý tên hiển thị và ảnh đại diện của bạn.</p></div>
+    <div class="account-banner">
+      <div class="account-banner-identity">
+        {{ avatar(member) }}
+        <div><h3 data-member-display>{{ member.display_name }}</h3><p>Tham gia ngày <time datetime="{{ member.created_at.date().isoformat() }}">{{ member.created_at.strftime('%d/%m/%Y') }}</time></p></div>
+      </div>
+      <nav class="library-counts" id="library-counts" aria-label="Thống kê của bạn" hidden>
+        {% for key, (label, symbol) in library_sections.items() %}
+        <a href="/account?view={{ key }}"><strong data-library-count="{{ key }}"></strong><span>{{ 'Đã đánh giá' if key == 'ratings' else label }}</span></a>
+        {% endfor %}
+      </nav>
+    </div>
+    <section class="account-section" aria-labelledby="profile-heading">
+      <h3 id="profile-heading">Thông tin hồ sơ</h3>
+      {% if saved %}<p class="account-success" role="status">Đã lưu thay đổi.</p>{% endif %}
+      <form id="profile-form" action="/account/profile" method="post" novalidate data-has-avatar="{{ 'true' if member.avatar_version else 'false' }}">
+        <input type="hidden" name="csrf" value="{{ auth_state.csrf }}">
+        <div class="account-fields">
+          <label>Tên hiển thị<input name="display_name" value="{{ member.display_name }}" maxlength="60" required autocomplete="nickname"></label>
+          <label>Email<input type="email" value="{{ member.email }}" readonly></label>
+        </div>
+        <div class="account-photo-controls">
+          <label class="more account-upload">
+            <input type="file" id="avatar-file" accept="image/jpeg,image/png,image/webp">
+            Chọn ảnh đại diện
+          </label>
+          <button type="button" class="text-action" id="avatar-remove"{% if not member.avatar_version %} hidden{% endif %}>Xóa ảnh</button>
+        </div>
+        <p class="account-help">JPG, PNG hoặc WebP · Tối đa 5 MB</p>
+        <div class="avatar-editor" id="avatar-editor" hidden>
+          <div class="avatar-window"><img alt="Xem trước vùng cắt vuông"></div>
+          <div class="avatar-sliders">
+            <label>Thu phóng<input id="avatar-zoom" type="range" min="1" max="4" step="0.05" value="1"></label>
+            <label>Vị trí ngang<input id="avatar-x" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+            <label>Vị trí dọc<input id="avatar-y" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+          </div>
+        </div>
+        <p id="profile-message" class="auth-error" role="status"></p>
+        <div class="account-actions">
+          <button class="primary" id="profile-save" type="submit" disabled>Lưu thay đổi</button>
+          <button class="more" id="profile-cancel" type="button" hidden>Hủy</button>
+        </div>
+      </form>
+      <noscript><p>Hãy bật JavaScript để chỉnh sửa hồ sơ và cắt ảnh đại diện.</p></noscript>
+    </section>
+    {% endif %}
+    {% if section == 'preferences' %}
+      {% include "components/member_preferences.html" %}
+    {% elif section in library_sections %}
+      {% include "components/account_library.html" %}
+    {% else %}
+    <section class="account-section account-security" aria-labelledby="account-security-heading">
+      <h{{ '2' if section == 'security' else '3' }} id="account-security-heading">Bảo mật</h{{ '2' if section == 'security' else '3' }}>
+      {% if section == 'profile' %}
+      <p>Đổi mật khẩu và đăng xuất khỏi các thiết bị đang dùng tài khoản này.</p>
+      <a class="text-action" href="/account?view=security">Đổi mật khẩu {{ icon('arrow') }}</a>
+      {% else %}
+      <p>Sau khi đổi mật khẩu, bạn sẽ cần đăng nhập lại trên mọi thiết bị.</p>
+      {% if error %}<p class="auth-error auth-form-error" role="alert">{{ error }}</p>{% endif %}
+      <form action="/account/password" method="post" id="auth-form" class="account-password">
+        <input type="hidden" name="csrf" value="{{ auth_state.csrf }}">
+        {% for key, label in [('current', 'Mật khẩu hiện tại'), ('new', 'Mật khẩu mới'), ('confirm', 'Xác nhận mật khẩu mới')] %}
+        <div class="auth-field">
+          <label for="password-{{ key }}">{{ label }}</label>
+          <div class="auth-input">
+            <input id="password-{{ key }}" type="password" name="{{ key }}" required maxlength="128"
+              autocomplete="{{ 'current-password' if key == 'current' else 'new-password' }}"{% if key != 'current' %} minlength="15"{% endif %}>
+            <button class="auth-visibility" type="button" aria-controls="password-{{ key }}" aria-pressed="false"
+              aria-label="Hiện {{ label|lower }}" data-password-toggle data-field-label="{{ label|lower }}">{{ icon('eye') }}<span>Hiện</span></button>
+          </div>
+        </div>
+        {% endfor %}
+        <p class="account-help">Dùng cụm mật khẩu từ 15 ký tự, có thể có khoảng trắng.</p>
+        <div class="account-actions"><button class="primary" type="submit">Đổi mật khẩu</button></div>
+        <p class="auth-status" role="status"></p>
+      </form>
+      {% endif %}
+    </section>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}

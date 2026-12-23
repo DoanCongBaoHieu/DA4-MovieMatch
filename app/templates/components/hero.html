@@ -1,0 +1,31 @@
+{% from "components/macros.html" import icon %}
+{% set first = catalog.movies|selectattr('id', 'equalto', catalog.featured[0])|first %}
+<section class="hero wrap" aria-label="Phim tiêu điểm">
+  {% for id in catalog.featured %}
+  <img fetchpriority="{{ 'high' if loop.first else 'low' }}" class="backdrop{{ ' is-visible' if loop.first }}" data-banner="{{ id }}" {{ 'src' if loop.first else 'data-src' }}="{{ static }}/images/banners/{{ id }}.webp" alt="">
+  {% endfor %}
+  <div class="intro">
+    <div class="eyebrow">Phim tiêu điểm</div>
+    <div id="feature-info" aria-live="off" aria-atomic="true">
+      <h1 id="title">{% if online %}<a id="featured-link" href="/movies/{{ first.id }}">{{ first.title }}</a>{% else %}{{ first.title }}{% endif %}</h1>
+      <div class="metadata"><span class="score">{{ icon('star') }}<span id="rating">{{ 'Chưa có đánh giá' if first.rating is none else "%.2f"|format(first.rating)|replace('.', ',') ~ '/5' }}</span></span><span id="year">{{ first.year }}</span><span id="genre">{{ first.lead }}</span></div>
+      <p id="summary">{{ first.summary }}</p>
+    </div>
+    <div class="actions">
+      {% if online %}
+      <a class="primary" id="hero-recommendations" href="/recommendations/{{ catalog.featured[0] }}"><span>{{ featured_labels[catalog.featured[0]] }}</span>{{ icon('arrow') }}</a>
+      {% else %}
+      <button class="primary" id="related">Phim cùng thể loại {{ icon('arrow') }}</button>
+      {% endif %}
+      <button class="save" id="save-hero">{{ icon('bookmark') }}<span>Lưu phim</span></button>
+    </div>
+  </div>
+  <div class="switcher" role="group" aria-label="Chọn phim tiêu điểm">
+    <button type="button" class="motion-control" data-autoplay>Tạm dừng chuyển phim</button>
+    {% for id in catalog.featured %}
+      <button data-feature="{{ id }}"{% if online %} data-recommendation-label="{{ featured_labels[id] }}"{% endif %} aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-label="{{ (catalog.movies|selectattr('id', 'equalto', id)|first).title }}">
+        <img src="{{ static }}/images/banner-thumbs/{{ id }}.webp" width="560" alt="">
+      </button>
+    {% endfor %}
+  </div>
+</section>

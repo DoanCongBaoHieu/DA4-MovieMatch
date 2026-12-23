@@ -1,0 +1,51 @@
+{% from "components/macros.html" import icon %}
+{% set home_anchor = '' if current_page == 'home' else '/' %}
+{% if not online %}{% set offline_genres = catalog.movies|map(attribute='genres')|sum(start=[]) %}{% endif %}
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-columns">
+      <div class="footer-brand">
+        <a class="brand" href="{{ home_anchor }}#dau"><img src="{{ static }}/mark.svg" width="38" height="34" alt=""><span>Movie<b>Match</b></span></a>
+        <p>Khám phá phim hợp gu và chọn một bộ phim cho buổi tối, dù bạn xem một mình hay cùng người thân.</p>
+      </div>
+      <nav aria-label="Khám phá ở cuối trang">
+        <h2>Khám phá</h2>
+        <a href="{{ home_anchor }}#dau">Trang chủ</a>
+        {% if online %}<a href="/explore">Kho phim</a>{% else %}<button data-open="all">Kho phim minh họa</button>{% endif %}
+        <a href="{{ home_anchor }}#top-films">Top 10 phim</a>
+        {% if online %}
+        <a href="/explore?sort=rating&amp;min_votes=50">Phim được đánh giá cao</a>
+        <a href="/explore?filters=open">Bộ lọc nâng cao</a>
+        {% endif %}
+      </nav>
+      <nav aria-label="Thể loại ở cuối trang">
+        <h2>Thể loại</h2>
+        {% for key, label in [('Action','Hành động'), ('Romance','Tình cảm'), ('Comedy','Hài'),
+            ('Horror','Kinh dị'), ('Animation','Hoạt hình'), ('Sci-Fi','Khoa học viễn tưởng')] %}
+        {% if online %}<a href="/explore?genre={{ key }}">{{ label }}</a>{% elif label in offline_genres %}<button data-genre="{{ label }}">{{ label }}</button>{% endif %}
+        {% endfor %}
+      </nav>
+      <nav aria-label="Gợi ý phim ở cuối trang">
+        <h2>Gợi ý phim</h2>
+        <a href="{{ home_anchor }}#chon-phim">Tối nay xem gì?</a>
+        {% if online %}
+        <a href="/preferences">Gợi ý cá nhân</a>
+        <a href="/preferences?mode=group">Gợi ý nhóm</a>
+        {% endif %}
+        <a href="{{ home_anchor }}#pick-for-me">Chọn giúp mình</a>
+        {% if online and auth_state.member %}<a href="/account?view=preferences">Gu phim của tôi</a>{% endif %}
+      </nav>
+      <nav aria-label="Thông tin ở cuối trang">
+        <h2>Thông tin</h2>
+        {% if online %}<a href="/credits">Nguồn dữ liệu và hình ảnh</a>{% endif %}
+        <a href="https://grouplens.org/datasets/movielens/latest/">MovieLens</a>
+        <a href="https://grouplens.org/">GroupLens</a>
+        {% if online %}<a href="https://www.themoviedb.org/">TMDB</a>{% endif %}
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 MovieMatch · Điểm phim từ MovieLens{% if online %} · Hình ảnh từ TMDB khi có{% else %} · Ảnh minh họa{% endif %}</p>
+      <a class="back-top" href="#dau">Về đầu trang {{ icon('arrow') }}</a>
+    </div>
+  </div>
+</footer>

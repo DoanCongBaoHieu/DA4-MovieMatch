@@ -1,0 +1,23 @@
+{% from "components/macros.html" import icon %}
+<header class="wrap">
+  <a class="brand" href="{{ '/#dau' if current_page != 'home' else '#dau' }}"><img src="{{ static }}/mark.svg" width="38" height="34" alt=""><span>Movie<b>Match</b></span></a>
+  <nav id="main-nav" aria-label="Chính">
+    <a {% if current_page == 'home' %}aria-current="location"{% endif %} href="{{ '/#dau' if current_page != 'home' else '#dau' }}">Trang chủ</a>
+    <a href="{{ '/#chon-phim' if current_page != 'home' else '#chon-phim' }}">Tối nay xem gì?</a>
+    <a {% if explore %}aria-current="page"{% endif %} href="{{ '/explore' if online else '#the-loai' }}">Khám phá</a>
+    {% if online %}<a href="/preferences"{% if current_page == 'preferences' %} aria-current="page"{% endif %}>Gợi ý theo gu</a>{% endif %}
+  </nav>
+  <div class="header-find">
+    <button class="search-open" {% if online %}data-quick-open aria-expanded="false" aria-controls="quick-search"{% else %}data-open="search"{% endif %} aria-label="Tìm phim">{{ icon('search') }}<span>Tìm phim...</span><kbd>/</kbd></button>
+    {% if online %}
+      {% if explore and not failed %}
+      <button class="filter-open" type="button" data-filter-toggle aria-controls="advanced-filters" aria-expanded="{{ 'true' if filters_open else 'false' }}" aria-label="Bộ lọc">{{ icon('filter') }}<span>Bộ lọc</span></button>
+      {% else %}
+      <a class="filter-open" href="/explore?filters=open" aria-label="Bộ lọc">{{ icon('filter') }}<span>Bộ lọc</span></a>
+      {% endif %}
+    {% endif %}
+  </div>
+  {% if online %}{% include "components/member_menu.html" %}{% endif %}
+  <button class="menu-toggle" aria-label="Menu điều hướng" aria-controls="main-nav" aria-expanded="false">{{ icon('menu') }}</button>
+  {% if online %}{% include "components/quick_search.html" %}{% endif %}
+</header>

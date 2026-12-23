@@ -1,0 +1,35 @@
+{% from "components/macros.html" import icon %}
+{% from "components/account_avatar.html" import avatar %}
+{% if auth_state.member %}
+<div class="member-menu">
+  <button type="button" class="member-pill" id="member-toggle" aria-expanded="false" aria-controls="member-panel"
+          aria-label="Tùy chọn thành viên">
+    {{ avatar(auth_state.member) }}
+    <span class="member-name" data-member-display>{{ auth_state.member.display_name }}</span>{{ icon('chevron') }}
+  </button>
+  <div class="member-panel" id="member-panel" hidden>
+    <div class="member-identity">
+      {{ avatar(auth_state.member) }}
+      <div class="member-identity-copy">
+        <strong data-member-display>{{ auth_state.member.display_name }}</strong>
+        <details class="member-email"><summary title="{{ auth_state.member.email }}">{{ auth_state.member.email }}</summary></details>
+      </div>
+    </div>
+    <a href="/account">{{ icon('solo') }} Tài khoản</a>
+    <a href="/account?view=favorites">{{ icon('heart') }} Yêu thích</a>
+    <a href="/account?view=watchlist">{{ icon('bookmark') }} Tủ phim</a>
+    <a href="/account?view=history">{{ icon('clock') }} Lịch sử</a>
+    <a href="/account?view=ratings">{{ icon('star') }} Đánh giá của tôi</a>
+    <a href="/account?view=preferences">{{ icon('shuffle') }} Gu phim của tôi</a>
+    <a href="/account?view=security">{{ icon('shield') }} Bảo mật</a>
+    <form action="/logout" method="post">
+      <input type="hidden" name="csrf" value="{{ auth_state.csrf }}">
+      <button type="submit">{{ icon('logout') }} Đăng xuất</button>
+    </form>
+  </div>
+</div>
+{% else %}
+<a class="member-pill" href="{{ login_url(auth_state.next_url) }}" aria-label="Thành viên">
+  {{ icon('solo') }}<span>Thành viên</span>
+</a>
+{% endif %}

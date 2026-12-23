@@ -1,0 +1,28 @@
+<section id="member-preferences" aria-labelledby="taste-heading">
+  <div class="account-heading"><h2 id="taste-heading">Gu phim của tôi</h2><p>Chọn cách tìm bộ phim tiếp theo của bạn.</p></div>
+  <div class="preference-modes" role="group" aria-label="Chế độ gợi ý">
+    <button class="more" type="button" data-taste-mode="auto" aria-pressed="false">Tự động</button>
+    <button class="more" type="button" data-taste-mode="manual" aria-pressed="false">Tự chọn</button>
+  </div>
+  <p class="preference-note" id="taste-description"></p>
+  <p role="status" id="taste-status" class="preference-note"></p>
+  <button class="more" type="button" id="taste-retry" hidden>Thử lại</button>
+  <section class="account-section">
+    <h3>Phim làm cơ sở gợi ý</h3>
+    <div id="taste-inputs" class="grid"></div>
+    <div id="taste-editor" hidden>
+      <div class="account-actions"><button type="button" id="taste-save" class="primary" disabled>Lưu thay đổi</button><button type="button" id="taste-cancel" class="more">Hủy</button></div>
+      {% include "components/movie_picker.html" %}
+    </div>
+    <ul class="taste-genres" id="taste-genres" aria-label="Thể loại thường xuất hiện"></ul>
+  </section>
+  <section class="account-section">
+    <h3 id="taste-results-title">Dành riêng cho bạn</h3>
+    <p id="taste-source" class="preference-note"></p>
+    <div id="taste-results" class="grid"></div>
+    <div class="explore-empty" id="taste-empty" hidden>
+      <p>Chưa có phim phù hợp. Bạn có thể tự chọn vài phim hoặc thêm yêu thích và đánh giá từ 4 sao.</p>
+      <a class="text-action" href="/explore">Khám phá phim</a>
+    </div>
+  </section>
+</section>

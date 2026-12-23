@@ -1,0 +1,17 @@
+{% from "components/macros.html" import icon %}
+<dialog id="library" aria-labelledby="list-title">
+  <div class="dialog-head"><h2 id="list-title">Khám phá</h2><button data-close aria-label="Đóng">{{ icon('close') }}</button></div>
+  <div class="filters">
+    <label>{{ icon('search') }}<input type="search" placeholder="Tìm tên phim hoặc năm" aria-label="Tìm tên phim hoặc năm"></label>
+    <select aria-label="Thể loại"><option value="">Tất cả thể loại</option></select>
+  </div>
+  <p id="count" role="status"></p>
+  <button id="saved-retry" class="more" type="button" hidden>Thử tải lại</button>
+  <div id="results" class="grid"></div>
+</dialog>
+<dialog id="details" aria-labelledby="detail-title">
+  <div class="dialog-head"><h2 id="detail-title"></h2><button data-close aria-label="Đóng thông tin">{{ icon('close') }}</button></div>
+  <div id="detail-content"></div>
+  <button class="more" data-pick-for-me hidden>{{ icon('shuffle') }} Chọn phim khác</button>
+  <p id="pick-retry-status" class="pick-status" role="status"></p>
+</dialog>

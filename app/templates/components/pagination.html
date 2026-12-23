@@ -1,0 +1,11 @@
+{% if links %}
+<nav class="pagination" aria-label="Trang kết quả">
+  {% if result.page > 1 %}<a href="{{ page_url(result.page - 1) }}" rel="prev" aria-label="Trang trước">‹</a>{% else %}<span aria-disabled="true">‹</span>{% endif %}
+  {% for page in links %}
+    {% if page is none %}<span class="page-gap" aria-hidden="true">…</span>
+    {% elif page == result.page %}<span aria-current="page">{{ page }}</span>
+    {% else %}<a href="{{ page_url(page) }}" aria-label="Trang {{ page }}">{{ page }}</a>{% endif %}
+  {% endfor %}
+  {% if result.page < result.total_pages %}<a href="{{ page_url(result.page + 1) }}" rel="next" aria-label="Trang sau">›</a>{% else %}<span aria-disabled="true">›</span>{% endif %}
+</nav>
+{% endif %}

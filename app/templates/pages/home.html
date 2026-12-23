@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+  <main id="dau">
+{% include "components/hero.html" %}
+{% if online %}
+<section class="shelf wrap" id="personal-shelf" aria-labelledby="personal-heading">
+  <div id="personal-invite"><a class="text-action" href="{{ '/account?view=preferences' if auth_state.member else '/preferences' }}">Chọn gu phim ›</a></div>
+  <div id="personal-home-results" hidden>
+    <div class="section-head"><h2 id="personal-heading">Dành riêng cho bạn</h2></div>
+    <p class="preference-note" id="personal-home-source"></p>
+    <div class="grid" id="personal-home-grid"></div>
+    <div class="section-actions"><a class="text-action" href="/account?view=preferences#taste-results-title">Xem tất cả</a><a class="text-action" href="/account?view=preferences">Chỉnh gu phim</a></div>
+  </div>
+</section>
+{% endif %}
+{% include "components/picks.html" %}
+{% if auth_state and auth_state.member %}{% include "components/recent.html" %}{% endif %}
+{% include "components/genres.html" %}
+{% include "components/ranking.html" %}
+    <noscript>Vui lòng bật JavaScript để chọn và lưu phim.</noscript>
+  </main>
+{% endblock %}

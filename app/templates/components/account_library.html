@@ -1,0 +1,31 @@
+{% from "components/macros.html" import icon %}
+<section id="account-library" data-kind="{{ section }}" aria-labelledby="library-heading">
+  <div class="account-heading">
+    <h2 id="library-heading" tabindex="-1">{{ library_sections[section][0] }}</h2>
+    <p>{{ 'Các phim bạn đã mở trang chi tiết, không phải danh sách xem hết.' if section == 'history' else 'Danh sách riêng của bạn, đồng bộ giữa các thiết bị.' }}</p>
+  </div>
+  <form class="library-tools" id="library-search">
+    <label class="explore-query">{{ icon('search') }}<input name="q" type="search" maxlength="160" aria-label="Tìm trong danh sách" placeholder="Tìm trong danh sách"></label>
+    <button type="submit" class="more">Tìm phim</button>
+    {% if section == 'ratings' %}
+    <select name="sort" aria-label="Sắp xếp đánh giá"><option value="recent">Mới nhất</option><option value="high">Điểm cao nhất</option><option value="low">Điểm thấp nhất</option></select>
+    {% endif %}
+    {% if section == 'history' %}<button type="button" class="text-action" id="clear-library-history" hidden>Xóa toàn bộ</button>{% endif %}
+    {% if section == 'watchlist' %}<button type="button" class="more" id="import-library" hidden>Nhập tủ phim cũ</button>{% endif %}
+  </form>
+  <p class="preference-note" role="status" id="library-list-status"></p>
+  <button type="button" class="more" id="library-retry" hidden>Thử lại</button>
+  <div class="grid" id="library-grid"></div>
+  <div class="explore-empty" id="library-empty" hidden>
+    <h3 id="library-empty-title">Danh sách chưa có phim</h3>
+    <a class="text-action" href="/explore">Khám phá phim {{ icon('arrow') }}</a>
+  </div>
+  <nav class="library-pager" aria-label="Phân trang thư viện" id="library-pager" hidden>
+    <button class="more" type="button" id="library-prev">Trang trước</button><span></span><button class="more" type="button" id="library-next">Trang sau</button>
+  </nav>
+  <dialog id="library-confirm" aria-labelledby="library-confirm-title">
+    <div class="dialog-head"><h2 id="library-confirm-title">Xác nhận</h2><button type="button" aria-label="Đóng" data-close>{{ icon('close') }}</button></div>
+    <p></p>
+    <div class="account-actions"><button type="button" class="more" data-close>Hủy</button><button type="button" class="primary" id="library-confirm-apply">Xác nhận</button></div>
+  </dialog>
+</section>

@@ -1,0 +1,19 @@
+<div id="group-voting" hidden>
+  <h3>Bình chọn phim</h3>
+  <p id="vote-status" class="preference-note" role="status"></p>
+  <ul id="vote-tally" class="vote-tally" aria-label="Số phiếu mỗi phim"></ul>
+  <div id="vote-fields"></div>
+  <div class="preference-actions">
+    <button id="vote-finish" class="primary" type="button">Kết thúc bình chọn</button>
+    <button id="vote-runoff" class="primary" type="button" hidden>Bình chọn lại phim đang hòa</button>
+  </div>
+  <div id="vote-winner" hidden>
+    <h2>Bộ phim tối nay của chúng ta</h2>
+    <div id="winner-card" class="grid"></div>
+    <div class="preference-actions">
+      <a class="primary" id="winner-detail">Xem chi tiết</a>
+      <button class="more" id="winner-trailer" type="button" hidden>Xem trailer</button>
+      <button class="text-action" id="vote-restart" type="button">Chọn lại</button>
+    </div>
+  </div>
+</div>

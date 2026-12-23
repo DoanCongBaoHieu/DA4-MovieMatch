@@ -1,0 +1,18 @@
+{% macro rating(movie_id) %}
+<fieldset class="personal-rating" data-personal-rating="{{ movie_id }}">
+  <legend>Đánh giá của bạn</legend>
+  <div class="rating-controls">
+    <div class="half-stars">
+      {% for half in range(1, 11) %}
+        {% set point = half / 2 %}
+        <label>
+          <input type="radio" name="personal-rating-{{ movie_id }}" value="{{ '%g'|format(point) }}" aria-label="{{ ('%g'|format(point)).replace('.', ',') }} sao">
+          <span aria-hidden="true"></span>
+        </label>
+      {% endfor %}
+    </div>
+    <output>Chưa đánh giá</output>
+    <button class="text-action" type="button" data-remove-rating hidden>Xóa điểm</button>
+  </div>
+</fieldset>
+{% endmacro %}
