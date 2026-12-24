@@ -73,7 +73,9 @@
     {% else %}
     <section class="account-section account-security" aria-labelledby="account-security-heading">
       <h{{ '2' if section == 'security' else '3' }} id="account-security-heading">Bảo mật</h{{ '2' if section == 'security' else '3' }}>
-      {% if section == 'profile' %}
+      {% if sso_enabled %}
+      <p>Đổi mật khẩu tại HIEU ID. Đăng xuất ở đây chỉ kết thúc phiên MovieMatch.</p>
+      {% elif section == 'profile' %}
       <p>Đổi mật khẩu và đăng xuất khỏi các thiết bị đang dùng tài khoản này.</p>
       <a class="text-action" href="/account?view=security">Đổi mật khẩu {{ icon('arrow') }}</a>
       {% else %}

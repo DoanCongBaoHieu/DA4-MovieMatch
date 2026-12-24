@@ -14,6 +14,7 @@ from app.routers.recommendations import router as recommendations_router
 from app.routers.preferences import router as preferences_router
 from app.routers.auth import router as auth_router
 from app.routers.account import router as account_router
+from app.routers.sso import router as sso_router
 from app.routers.library import router as library_router
 
 from app.routers.home import health as health, home as home
@@ -27,6 +28,7 @@ app.include_router(movies_router)
 app.include_router(recommendations_router)
 app.include_router(preferences_router)
 app.include_router(auth_router)
+app.include_router(sso_router)
 app.include_router(account_router)
 app.include_router(library_router)
 app.middleware("http")(auth_middleware)

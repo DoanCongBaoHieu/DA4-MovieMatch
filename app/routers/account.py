@@ -7,6 +7,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Resp
 from starlette.concurrency import run_in_threadpool
 
 from app.auth_dependencies import auth_context, login_url, require_member
+from app.personal_database import sso_enabled
 from app.repositories.avatar_repository import avatar_image
 from app.routers.auth import check_csrf, read_form
 from app.security import auth_security as security
@@ -24,13 +25,15 @@ def render_account(request, member, *, section="profile", error="", status=200):
     return HTMLResponse(templates.get_template("pages/account.html").render(
         static="/static", online=True, page="account", page_title="Quản lý tài khoản",
         catalog={"movies": []}, member=member, section=section, error=error,
-        saved=request.query_params.get("saved") == "1", library_sections=SECTIONS,
+        sso_enabled=sso_enabled(), saved=request.query_params.get("saved") == "1", library_sections=SECTIONS,
     ), status_code=status)
 
 
 @router.get("/account", response_class=HTMLResponse)
 def account(request: Request):
     member = auth_context(request).member
+    if getattr(request.state, "auth_unavailable", False):
+        raise HTTPException(503, "Chưa thể xác minh phiên.")
     if not member:
         return RedirectResponse(login_url("/account"), status_code=303)
     view = request.query_params.get("view")
@@ -87,6 +90,8 @@ async def profile(request: Request, member=Depends(require_member)):
 
 @router.post("/account/password")
 async def password(request: Request, member=Depends(require_member)):
+    if sso_enabled():
+        raise HTTPException(404)
     form = await read_form(request)
     check_csrf(request, form)
     address = request.client.host if request.client else "unknown"

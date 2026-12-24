@@ -113,3 +113,45 @@ Với bộ dữ liệu và bảng kết quả đã chuẩn bị ở máy local, 
 
 - [MovieLens Latest Small](https://grouplens.org/datasets/movielens/latest/) do [GroupLens](https://grouplens.org/) cung cấp danh mục và đánh giá. Giữ nguyên thông báo và tuân thủ điều khoản đi kèm bộ dữ liệu.
 - [TMDB](https://www.themoviedb.org/) bổ sung thông tin, hình ảnh và liên kết trailer khi có. *This product uses the TMDB API but is not endorsed or certified by TMDB.*
+
+## Xác thực HIEU ID cho MovieMatch
+
+Mặc định giữ `SSO_ENABLED=false` để dùng đăng nhập và tài khoản cũ. Khi triển
+khai, chạy [migration Supabase](scripts/migrations/001_movie_supabase.sql)
+trong SQL Editor bằng tài khoản quản trị DB. Migration không sao chép tài
+khoản cũ hay kho phim. Schema `movie` lưu hồ sơ, avatar, phiên, gu phim,
+yêu thích, tủ phim, đánh giá và lịch sử theo UUID Supabase.
+
+1. Đặt mật khẩu riêng cho PostgreSQL role `moviematch_runtime` qua kết nối
+   quản trị (ví dụ lệnh tương tác `\password moviematch_runtime` trong psql).
+   Không đưa mật khẩu vào migration, Git hay log. Dùng role này trong
+   `SUPABASE_DATABASE_URL`, với `sslmode=require` trở lên; ưu tiên
+   `verify-full` khi đã cấu hình CA. Nếu dùng Supabase session pooler,
+   dùng username dạng `moviematch_runtime.<project-ref>` theo URL của dự án.
+2. Đặt `SUPABASE_URL`, `SSO_CLIENT_ID`, `SSO_CLIENT_SECRET`,
+   `SSO_REDIRECT_URI` và `AUTH_CSRF_SECRET` (ít nhất 32 ký tự ngẫu nhiên).
+   Giữ nguyên `DATABASE_URL`, `DATA_SOURCE` và thiết lập TMDB. Kiểm tra
+   khóa ký Supabase là bất đối xứng và OAuth client dùng `client_secret_basic`.
+   Chỉ bật `SSO_ENABLED=true` sau khi migration và các biến đã sẵn sàng.
+3. Đăng ký callback `http://localhost:8004/auth/sso/callback` chính xác trong
+   OAuth client local. Đăng ký mở thẳng trang đăng ký HIEU ID với mã yêu cầu
+   cấp quyền do Supabase cấp; sau đó vẫn quay lại consent. Cổng HIEU ID cần giữ `authorization_id` qua đăng ký, xác minh email và
+   quay lại consent. Nếu cổng đã có phiên, ứng dụng không yêu cầu nhập lại
+   mật khẩu. Đăng xuất MovieMatch không đăng xuất HIEU ID hay dự án khác.
+
+PowerShell, từ thư mục dự án:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host localhost --port 8004 --no-access-log
+```
+
+Dùng `http://localhost:8004`, không trộn với `127.0.0.1`. HIEU ID local
+ở `http://localhost:5174`.
+
+**Render:** Giữ nguyên lệnh bind cổng động `$PORT`, các biến Neon/TMDB và
+thêm các biến SSO ở trên. Đặt `APP_ENV=production` và đăng ký callback
+`https://<domain-render>/auth/sso/callback` đúng với `SSO_REDIRECT_URI`.
+Dùng OAuth client/secret phù hợp môi trường, cấu hình Uvicorn nhận scheme
+HTTPS từ proxy tin cậy và tắt access log (`--no-access-log`) hoặc loại query
+string của callback khỏi log.

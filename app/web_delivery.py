@@ -30,6 +30,6 @@ class PublicCompression:
         else:
             # Không nén trang có phiên hoặc những endpoint chứa token CSRF.
             compress = b"cookie" not in headers and not path.startswith(
-                ("/login", "/register", "/logout", "/account", "/api/auth", "/api/library"))
+                ("/login", "/register", "/logout", "/auth/sso", "/account", "/api/auth", "/api/library"))
         handler = self.gzip if compress and b"range" not in headers else self.app
         return await handler(scope, receive, send)

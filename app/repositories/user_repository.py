@@ -4,6 +4,7 @@ from sqlalchemy.dialects.postgresql import insert
 
 from app.database import database_connection
 from app.models.user import users
+from app.personal_database import sso_enabled
 
 
 def credentials(email):
@@ -31,7 +32,8 @@ def account_credentials(id_):
 
 
 def lock_account(connection, id_):
-    return connection.scalar(select(users.c.password_hash).where(users.c.id == id_, users.c.is_active).with_for_update())
+    field = users.c.id if sso_enabled() else users.c.password_hash
+    return connection.scalar(select(field).where(users.c.id == id_, users.c.is_active).with_for_update())
 
 
 def set_display_name(connection, id_, name):

@@ -14,6 +14,8 @@ from app.config import setting
 from app.database import DataSourceError
 
 SESSION_COOKIE = "moviematch_session"
+SSO_SESSION_COOKIE = "moviematch_sso_session"
+SSO_FLOW_COOKIE = "moviematch_sso_flow"
 CSRF_COOKIE = "moviematch_csrf"
 CSRF_TTL = 2 * 60 * 60
 _hasher = PasswordHasher(memory_cost=19456, time_cost=2, parallelism=1, type=Type.ID)
