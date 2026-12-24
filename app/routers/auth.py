@@ -7,9 +7,6 @@ from starlette.concurrency import run_in_threadpool
 
 from app.auth_dependencies import auth_context, require_member
 from app.database import DataSourceError
-from app.personal_database import personal_connection, sso_enabled
-from app.repositories.session_repository import revoke_session
-from app.repositories.user_repository import lock_account
 from app.security import auth_security as security
 from app.security.auth_limits import allow_attempt
 from app.services import auth_service
@@ -52,8 +49,6 @@ def check_csrf(request, form):
 
 
 async def authenticate(request, mode):
-    if sso_enabled():
-        raise HTTPException(404)
     form = await read_form(request)
     next_url = security.safe_next(form.get("next"))
     email = auth_service.normalize_email(form.get("email", ""))
@@ -107,9 +102,6 @@ async def authenticate(request, mode):
 def login_page(request: Request):
     if auth_context(request).member:
         return RedirectResponse(security.safe_next(request.query_params.get("next")), status_code=303)
-    if sso_enabled():
-        from app.routers.sso import start
-        return start(request)
     return auth_page(request, "login")
 
 
@@ -117,9 +109,6 @@ def login_page(request: Request):
 def register_page(request: Request):
     if auth_context(request).member:
         return RedirectResponse(security.safe_next(request.query_params.get("next")), status_code=303)
-    if sso_enabled():
-        from app.routers.sso import start
-        return start(request, register=True)
     return auth_page(request, "register")
 
 
@@ -136,18 +125,9 @@ async def register(request: Request):
 @router.post("/logout")
 async def logout(request: Request, member=Depends(require_member)):
     check_csrf(request, await read_form(request))
-    token_hash = auth_context(request).token_hash
-    if sso_enabled():
-        def revoke():
-            with personal_connection(member["id"], write=True) as connection:
-                lock_account(connection, member["id"])
-                revoke_session(connection, token_hash)
-        await run_in_threadpool(revoke)
-    else:
-        await run_in_threadpool(auth_service.logout, token_hash)
+    await run_in_threadpool(auth_service.logout, auth_context(request).token_hash)
     response = RedirectResponse("/", status_code=303)
-    session_cookies = (security.SSO_SESSION_COOKIE, security.SSO_FLOW_COOKIE) if sso_enabled() else (security.SESSION_COOKIE,)
-    for cookie in (*session_cookies, security.CSRF_COOKIE):
+    for cookie in (security.SESSION_COOKIE, security.CSRF_COOKIE):
         response.delete_cookie(security.cookie_name(request, cookie),
                                secure=security.secure_cookie(request), httponly=True, samesite="lax")
     return response

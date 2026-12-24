@@ -1,6 +1,5 @@
 """Cập nhật hồ sơ theo thành viên đã xác thực và đổi mật khẩu nguyên tử."""
 from app.database import database_connection
-from app.personal_database import personal_connection
 from app.repositories import avatar_repository, session_repository, user_repository
 from app.security.auth_security import check_password, hash_password
 from app.services.auth_service import _with_hash_slot, password_error
@@ -19,7 +18,7 @@ def _lock_member(connection, member, token_hash):
 
 def update_profile(member, token_hash, name, image=None, remove=False):
     id_ = member["id"]
-    with personal_connection(id_, write=True) as connection:
+    with database_connection() as connection, connection.begin():
         _lock_member(connection, member, token_hash)
         user_repository.set_display_name(connection, id_, name)
         if image is not None:
